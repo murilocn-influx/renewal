@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coletânea de Scripts - Renovação inFlux</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        .section-content {
+            display: none;
+        }
+        .section-content.active {
+            display: block;
+        }
+        .script-card {
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50 p-4">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-3 rounded-xl">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Coletânea de Scripts - Renovação inFlux</h1>
+                    <p class="text-gray-600">Potencialize suas renovações com excelência</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <button onclick="showSection('intro')" id="btn-intro" class="nav-btn p-4 rounded-xl border-2 bg-gradient-to-r from-blue-600 to-indigo-600 border-blue-600 text-white shadow-lg">
+                <svg class="w-6 h-6 mb-2 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                <div class="font-semibold text-sm">Fundamentos</div>
+            </button>
+            <button onclick="showSection('satisfeitos')" id="btn-satisfeitos" class="nav-btn p-4 rounded-xl border-2 bg-white border-gray-200 text-gray-700">
+                <svg class="w-6 h-6 mb-2 mx-auto text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+                <div class="font-semibold text-sm">Scripts - Satisfeitos</div>
+            </button>
+            <button onclick="showSection('objecoes')" id="btn-objecoes" class="nav-btn p-4 rounded-xl border-2 bg-white border-gray-200 text-gray-700">
+                <svg class="w-6 h-6 mb-2 mx-auto text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <div class="font-semibold text-sm">Tratativas de Objeções</div>
+            </button>
+            <button onclick="showSection('fechamento')" id="btn-fechamento" class="nav-btn p-4 rounded-xl border-2 bg-white border-gray-200 text-gray-700">
+                <svg class="w-6 h-6 mb-2 mx-auto text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div class="font-semibold text-sm">Técnicas de Fechamento</div>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <!-- Intro Section -->
+            <div id="section-intro" class="section-content active">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">🎯 Diferenciais inFlux</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                                </svg>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">Compromisso de Aprendizado</h3>
+                                    <p class="text-sm text-gray-600">Garantia em contrato de 700+ pontos no TOEIC</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">4x Mais Rápido</h3>
+                                    <p class="text-sm text-gray-600">Que a média mundial de aprendizado</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                                </svg>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">Continua de Graça</h3>
+                                    <p class="text-sm text-gray-600">Se não atingir a meta, estuda até conseguir</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-indigo-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                                </svg>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">TOEIC Gratuito</h3>
+                                    <p class="text-sm text-gray-600">Certificação internacional ao final</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 border border-gray-200">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">✨ Princípios de Ouro</h2>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1">→</span>
+                                <span class="text-gray-700"><strong>Reforce RESULTADOS:</strong> Mostre a evolução concreta do aluno</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1">→</span>
+                                <span class="text-gray-700"><strong>Conecte ao SONHO:</strong> Relembre o objetivo inicial</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1">→</span>
+                                <span class="text-gray-700"><strong>Senso de URGÊNCIA:</strong> Condições especiais e vagas limitadas</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1">→</span>
+                                <span class="text-gray-700"><strong>Garantia:</strong> Sempre mencione o Compromisso de Aprendizado</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-amber-50 rounded-xl p-6 border border-amber-200">
+                        <h2 class="text-xl font-bold text-gray-800 mb-3">⚡ Regras Essenciais</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h3 class="font-semibold text-green-700 mb-2">✅ SEMPRE FAÇA:</h3>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>• Personalize com nome e situações</li>
+                                    <li>• Use o Compromisso de Aprendizado</li>
+                                    <li>• Escute ativamente</li>
+                                    <li>• Crie urgência honesta</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-red-700 mb-2">❌ NUNCA FAÇA:</h3>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>• Ser insistente ou agressivo</li>
+                                    <li>• Aceitar objeções sem investigar</li>
+                                    <li>• Falar mal de concorrentes</li>
+                                    <li>• Mentir ou prometer impossível</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scripts Satisfeitos Section -->
+            <div id="section-satisfeitos" class="section-content">
+                <div class="space-y-4">
+                    <div class="bg-green-50 rounded-xl p-4 border border-green-200 mb-6">
+                        <p class="text-sm text-green-800">
+                            <strong>💡 Dica:</strong> Use com alunos satisfeitos e engajados. O foco é facilitar a decisão.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="bg-green-50 border-green-200 border-b px-4 py-3 flex items-center justify-between">
+                            <h3 class="font-semibold text-green-700">📱 WhatsApp - Primeira Abordagem</h3>
+                            <button onclick="copyScript('script1')" class="px-3 py-1 bg-white rounded-lg hover:bg-gray-50 text-sm">Copiar</button>
+                        </div>
+                        <div class="p-4">
+                            <pre id="script1" class="script-card text-sm text-gray-700 leading-relaxed">Olá [Nome]! Como você está? 😊
+
+Espero que esteja aproveitando muito as aulas! Tenho uma novidade importante:
+
+🎯 O período de renovação já está aberto e queria garantir sua vaga para o [próximo módulo/livro].
+
+Tenho acompanhado sua evolução e você está arrasando! Sua dedicação está te levando cada vez mais perto de dominar o inglês e conquistar aqueles 700+ pontos no TOEIC que garantimos em contrato.
+
+📌 CONDIÇÃO ESPECIAL: Quem renova até [data] garante [benefício].
+
+E lembre-se: nosso Compromisso de Aprendizado continua valendo - você está construindo algo real e comprovado! 💪
+
+Posso já reservar sua vaga? É só me confirmar aqui que eu acerto tudo para você! 🚀</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="bg-green-50 border-green-200 border-b px-4 py-3 flex items-center justify-between">
+                            <h3 class="font-semibold text-green-700">📱 WhatsApp - Reforço de Valor</h3>
+                            <button onclick="copyScript('script2')" class="px-3 py-1 bg-white rounded-lg hover:bg-gray-50 text-sm">Copiar</button>
+                        </div>
+                        <div class="p-4">
+                            <pre id="script2" class="script-card text-sm text-gray-700 leading-relaxed">Oi [Nome]! Tudo bem?
+
+Já estamos na metade do módulo atual e queria parabenizar você pelo seu desempenho! 👏
+
+Pensando na sua continuidade, queria te garantir uma vaga no próximo nível ANTES que as turmas encham.
+
+Você sabe que aqui na inFlux temos aquela garantia em contrato, né? Se você não atingir os 700 pontos no TOEIC em 2,5 anos, continua estudando de graça até conseguir. Isso significa que seu investimento está PROTEGIDO! 🛡️
+
+Temos condições especiais para quem renova antecipadamente. Quer saber mais?
+
+Me responde aqui que te passo todos os detalhes! 💙</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="bg-blue-50 border-blue-200 border-b px-4 py-3 flex items-center justify-between">
+                            <h3 class="font-semibold text-blue-700">📞 Telefone - Renovação Estruturada</h3>
+                            <button onclick="copyScript('script3')" class="px-3 py-1 bg-white rounded-lg hover:bg-gray-50 text-sm">Copiar</button>
+                        </div>
+                        <div class="p-4">
+                            <pre id="script3" class="script-card text-sm text-gray-700 leading-relaxed">ABERTURA (Tom positivo)
+"Olá [Nome]! Aqui é [Seu Nome] da inFlux [Unidade]. Como você está?"
+
+AGUARDE E CRIE RAPPORT
+"Que legal! Como está sendo o [módulo atual]?"
+
+ELOGIO GENUÍNO
+"Fico muito feliz! O [professor] comentou sobre sua evolução. Você está indo muito bem!"
+
+CONTEXTO DA LIGAÇÃO
+"Estou ligando porque o período de renovação já está aberto e queria garantir sua vaga com prioridade."
+
+REFORÇO DO VALOR
+"Você já está no [nível atual] e está cada vez mais perto de dominar o inglês. Lembra do Compromisso de Aprendizado? Nossa garantia de 700+ no TOEIC? Você está no caminho certo!"
+
+BENEFÍCIO
+"Temos uma condição especial essa semana: [benefício]. É exclusivo para quem renova agora."
+
+FECHAMENTO
+"Posso já reservar sua vaga?"</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="bg-orange-50 border-orange-200 border-b px-4 py-3 flex items-center justify-between">
+                            <h3 class="font-semibold text-orange-700">🚨 WhatsApp - Urgência</h3>
+                            <button onclick="copyScript('script4')" class="px-3 py-1 bg-white rounded-lg hover:bg-gray-50 text-sm">Copiar</button>
+                        </div>
+                        <div class="p-4">
+                            <pre id="script4" class="script-card text-sm text-gray-700 leading-relaxed">🚨 [Nome], ATENÇÃO! 🚨
+
+Restam apenas [X] vagas para a turma do [horário] no próximo módulo!
+
+Sei que esse é o horário que você gosta e NÃO quero que você perca essa vaga! 😟
+
+Você está evoluindo muito bem e seria uma pena interromper seu progresso agora.
+
+⏰ URGENTE: Preciso da sua confirmação até [data/horário]!
+
+Me responde agora que já reservo! 💙</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objeções Section -->
+            <div id="section-objecoes" class="section-content">
+                <div class="space-y-4">
+                    <div class="bg-orange-50 rounded-xl p-4 border border-orange-200 mb-6">
+                        <p class="text-sm text-orange-800">
+                            <strong>⚠️ Importante:</strong> ESCUTE primeiro para entender a real preocupação. Nunca seja agressivo.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="bg-orange-50 border-orange-200 border-b px-4 py-3 flex items-center justify-between">
+                            <h3 class="font-semibold text-orange-700">💭 "Preciso pensar"</h3>
+                            <button onclick="copyScript('obj1')" class="px-3 py-1 bg-white rounded-lg hover:bg-gray-50 text-sm">Copiar</button>
+                        </div>
+                        <div class="p-4">
+                            <pre id="obj1" class="script-card text-sm text-gray-700 leading-relaxed">WHATSAPP:
+Entendo perfeitamente, [Nome]! É uma decisão importante.
+
+Mas me conta: tem alguma dúvida específica? Sobre valores, horários, metodologia?
+
+Importante: essa condição especial é válida só até [data]. Não queria que você perdesse!
+
+Quando você decide? Posso te ligar amanhã? ☕
+
+---
+
+TELEFONE:
+"Claro! Mas o que especificamente você precisa pensar?"
+
+[ESCUTE]
+
+"Entendo. Você já investiu [X tempo] e está indo bem. Interromper agora seria perder o momentum. E temos o Compromisso de Aprendizado!"
+
+"Vou te enviar os detalhes e te ligo amanhã. Pode ser?"</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="bg-orange-50 border-orange-200 border-b px-4 py-3 flex items-center justify-between">
+                            <h3 class="font-semibold text-orange-700">💰 "Está caro"</h3>
+                            <button onclick="copyScript('obj2')" class="px-3 py-1 bg-white rounded-lg hover:bg-gray-50 text-sm">Copiar</button>
+                        </div>
+                        <div class="p-4">
+                            <pre id="obj2" class="script-card text-sm text-gray-700 leading-relaxed">WHATSAPP:
+[Nome], entendo sua preocupação.
+
+Mas pensa: você já investiu [X tempo] e está construindo algo valioso - domínio COMPROVADO pelo TOEIC! 💼
+
+Temos opções de parcelamento que podem ajudar.
+
+Quantas oportunidades você já perdeu por não dominar inglês? Qual o custo disso?
+
+Podemos conversar sobre as opções? 📞
+
+---
+
+TELEFONE:
+"Entendo. Mas quantas oportunidades você perdeu por não dominar inglês? Qual o custo disso?"
+
+"O curso pode parecer alto, mas pensa no retorno: certificação internacional, portas abertas. E tem GARANTIA!"
+
+"Vamos conversar sobre parcelamento? Vamos encontrar uma forma que caiba no seu bolso."</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="bg-orange-50 border-orange-200 border-b px-4 py-3 flex items-center justify-between">
+                            <h3 class="font-semibold text-orange-700">📉 "Não vejo resultado / Está difícil"</h3>
+                            <button onclick="copyScript('obj3')" class="px-3 py-1 bg-white rounded-lg hover:bg-gray-50 text-sm">Copiar</button>
+                        </div>
+                        <div class="p-4">
+                            <pre id="obj3" class="script-card text-sm text-gray-700 leading-relaxed">WHATSAPP:
+[Nome], fico preocupado! 😟
+
+Vamos resolver juntos? Aprender idiomas tem desafios, mas FAZ PARTE!
+
+Temos:
+✅ Suporte pedagógico
+✅ Aulas de reforço  
+✅ Monitoria
+
+Metodologia COMPROVADA - 4x mais rápida!
+
+Vamos marcar conversa com coordenação? Revisar seu progresso e traçar estratégias?
+
+Você já investiu [X tempo] - não vamos desistir! 💪
+
+---
+
+TELEFONE:
+"Obrigado por ser sincero! O que especificamente está difícil?"
+
+[ESCUTE - NÃO INTERROMPA]
+
+"Aprender idiomas TEM momentos difíceis - é normal! Mas você não está sozinho."
+
+"Vou agendar conversa com coordenação pedagógica. Vamos revisar seu progresso e criar estratégias personalizadas."
+
+"Lembra: Compromisso de Aprendizado! GARANTIMOS seu resultado!"</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="bg-orange-50 border-orange-200 border-b px-4 py-3 flex items-center justify-between">
+                            <h3 class="font-semibold text-orange-700">⏸️ "Vou pausar"</h3>
+                            <button onclick="copyScript('obj4')" class="px-3 py-1 bg-white rounded-lg hover:bg-gray-50 text-sm">Copiar</button>
+                        </div>
+                        <div class="p-4">
+                            <pre id="obj4" class="script-card text-sm text-gray-700 leading-relaxed">WHATSAPP:
+[Nome], pausar agora = PERDER o momentum! 📉
+
+Quem pausa perde grande parte do conteúdo. Você teria que recomeçar quase do zero.
+
+Já investiu [X tempo] e [X valor]. Seria desperdiçar isso!
+
+Se o problema for horário, valores... a gente RESOLVE!
+
+Vamos conversar antes? Me conta o que está acontecendo... 💙
+
+---
+
+TELEFONE:
+"Qual o REAL motivo?"
+
+[ESCUTE]
+
+"Quem pausa perde até 80% em poucos meses. Teria que recomeçar."
+
+"Você investiu [X]. Isso tem valor! Nossa metodologia GARANTE resultado."
+
+"Antes de pausar, vamos achar solução? Vem tomar café amanhã? Sem pressão."</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="bg-orange-50 border-orange-200 border-b px-4 py-3 flex items-center justify-between">
+                            <h3 class="font-semibold text-orange-700">🔍 "Vou pesquisar outras escolas"</h3>
+                            <button onclick="copyScript('obj5')" class="px-3 py-1 bg-white rounded-lg hover:bg-gray-50 text-sm">Copiar</button>
+                        </div>
+                        <div class="p-4">
+                            <pre id="obj5" class="script-card text-sm text-gray-700 leading-relaxed">WHATSAPP:
+[Nome], super válido pesquisar! 👏
+
+Mas lembra pontos ÚNICOS da inFlux:
+
+🏆 Compromisso de Aprendizado (GARANTIA EM CONTRATO)
+• Continua DE GRAÇA se não atingir 700+
+• ÚNICO no mercado!
+
+🚀 4x mais rápida
+📜 TOEIC GRATUITO (R$ 500+)
+✅ Rede mais premiada
+
+Não é sobre preço, é RESULTADO GARANTIDO!
+
+Pergunta se outras oferecem garantia em contrato. Spoiler: não vão! 😉
+
+---
+
+TELEFONE:
+"Ótimo pesquisar! Mas dica: pergunte se oferecem GARANTIA EM CONTRATO. Se você continua de graça caso não atinja resultado. Se certificação está inclusa."
+
+"Na inFlux: SIM para tudo! Compromisso de Aprendizado - ÚNICO!"
+
+"Somos a rede mais premiada. Método COMPROVADO."
+
+"Pesquise, mas não é só preço. É RESULTADO GARANTIDO!"</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fechamento Section -->
+            <div id="section-fechamento" class="section-content">
+                <div class="space-y-6">
+                    <div class="bg-purple-50 rounded-xl p-4 border border-purple-200">
+                        <p class="text-sm text-purple-800">
+                            <strong>🎯 Lembre-se:</strong> O fechamento deve ser natural e consultivo.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-xl p-5 border border-gray-200">
+                            <h3 class="font-bold text-gray-800 mb-3">✅ Alternativa Dupla</h3>
+                            <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-700">
+                                "[Nome], você prefere:<br/><br/>A) Manter horário [atual]<br/>B) Mudar para [outro]<br/><br/>Qual melhor?"
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-5 border border-gray-200">
+                            <h3 class="font-bold text-gray-800 mb-3">✅ Assumir a Venda</h3>
+                            <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-700">
+                                "Perfeito! Vou reservar sua vaga para [módulo], horário [X].<br/><br/>Prefere à vista ou parcelar?"
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-5 border border-gray-200">
+                            <h3 class="font-bold text-gray-800 mb-3">⏰ Escassez</h3>
+                            <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-700">
+                                "[Nome], essa turma já está [X%] cheia!<br/><br/>Não quero que perca vaga. Confirmo agora?"
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-5 border border-gray-200">
+                            <h3 class="font-bold text-gray-800 mb-3">🎁 Benefício Extra</h3>
+                            <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-700">
+                                "Se confirmar hoje, te dou [benefício extra].<br/><br/>Mas preciso confirmação hoje. Fechamos?"
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-4">📞 Fluxo de Follow-up</h3>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex gap-3 items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold">1</span>
+                                <div class="pt-1"><strong>Dia 1:</strong> WhatsApp - Primeira abordagem</div>
+                            </div>
+                            <div class="flex gap-3 items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold">2</span>
+                                <div class="pt-1"><strong>Dia 3:</strong> WhatsApp - Reforço ("Viu minha mensagem?")</div>
+                            </div>
+                            <div class="flex gap-3 items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold">3</span>
+                                <div class="pt-1"><strong>Dia 5:</strong> Telefone - Contato direto estruturado</div>
+                            </div>
+                            <div class="flex gap-3 items-start">
+                                <span class="bg-orange-600 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold">4</span>
+                                <div class="pt-1"><strong>Dia 7:</strong> WhatsApp - Última chamada urgente</div>
+                            </div>
+                            <div class="flex gap-3 items-start">
+                                <span class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold">5</span>
+                                <div class="pt-1"><strong>Dia 10:</strong> Reunião presencial com coordenação</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+                        <h3 class="font-bold text-gray-800 mb-3">💡 Frases de Impacto</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-700">
+                            <div class="bg-white rounded-lg p-3">
+                                "Seu investimento está PROTEGIDO pela garantia em contrato"
+                            </div>
+                            <div class="bg-white rounded-lg p-3">
+                                "É 4x mais rápido que estudar em qualquer outro lugar"
+                            </div>
+                            <div class="bg-white rounded-lg p-3">
+                                "Você já construiu uma base sólida - não desperdice isso!"
+                            </div>
+                            <div class="bg-white rounded-lg p-3">
+                                "Quantas oportunidades você já perdeu por não dominar inglês?"
+                            </div>
+                            <div class="bg-white rounded-lg p-3">
+                                "O mercado não espera - quem domina inglês está na frente"
+                            </div>
+                            <div class="bg-white rounded-lg p-3">
+                                "Nossa metodologia é COMPROVADA por mais de 50 mil alunos"
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 rounded-xl p-6 border border-green-200">
+                        <h3 class="font-bold text-gray-800 mb-3">❓ Perguntas Poderosas</h3>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-600 font-bold">→</span>
+                                <span>"O que te motivou a começar o curso aqui na inFlux?"</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-600 font-bold">→</span>
+                                <span>"Como você imagina sua vida quando dominar o inglês?"</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-600 font-bold">→</span>
+                                <span>"O que está te impedindo de garantir sua vaga agora?"</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-600 font-bold">→</span>
+                                <span>"Se não for agora, quando você pretende retomar?"</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-600 font-bold">→</span>
+                                <span>"Qual o custo de NÃO falar inglês na sua carreira?"</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn p-4 rounded-xl border-2 bg-white border-gray-200 text-gray-700 hover:border-blue-300 transition-all';
+            });
+            
+            // Show selected section
+            document.getElementById('section-' + section).classList.add('active');
+            
+            // Add active class to clicked button
+            const activeBtn = document.getElementById('btn-' + section);
+            activeBtn.className = 'nav-btn p-4 rounded-xl border-2 bg-gradient-to-r from-blue-600 to-indigo-600 border-blue-600 text-white shadow-lg transition-all';
+        }
+
+        function copyScript(scriptId) {
+            const scriptElement = document.getElementById(scriptId);
+            const text = scriptElement.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                // Find the button that was clicked
+                const button = event.target.closest('button');
+                const originalText = button.textContent;
+                
+                button.textContent = '✓ Copiado!';
+                button.classList.add('bg-green-100', 'text-green-700');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('bg-green-100', 'text-green-700');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
